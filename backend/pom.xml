@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.2</version>
+		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>es.alimentarse</groupId>
@@ -16,13 +16,13 @@
 
 	<properties>
 		<java.version>25</java.version>
-		<spotless.version>3.11.0</spotless.version>
+		<spotless.version>3.12.0</spotless.version>
 		<palantir-java-format.version>2.103.0</palantir-java-format.version>
 		<jacoco.version>0.8.16</jacoco.version>
 		<!-- No lo gestiona Spring Boot; 4.1.x está compilado contra Boot 4.1 (D-017) -->
 		<mybatis-spring-boot.version>4.1.0</mybatis-spring-boot.version>
 		<jjwt.version>0.13.0</jjwt.version>
-		<springdoc.version>3.2.0</springdoc.version>
+		<springdoc.version>3.2.1</springdoc.version>
 		<owasp-html-sanitizer.version>20261103.2</owasp-html-sanitizer.version>
 		<!-- Cobertura mínima de líneas exigida al conjunto de clases *Service (criterio de aceptación) -->
 		<jacoco.servicios.minimo>0.80</jacoco.servicios.minimo>
