@@ -15,7 +15,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---- 2. Backend: JAR de Spring Boot con el build de Angular dentro ----
-FROM eclipse-temurin:25-jdk@sha256:b8705e936964c228dfce359e63dbf08f6c69cb380ed1d576b1f6b1064f15567d AS backend
+FROM eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 AS backend
 WORKDIR /src/backend
 COPY backend/.mvn/ .mvn/
 COPY backend/mvnw backend/pom.xml ./
@@ -31,7 +31,7 @@ COPY --from=frontend /src/backend/src/main/resources/static/ src/main/resources/
 RUN ./mvnw -B -q -DskipTests package
 
 # ---- 3. Imagen final: solo el JRE y el JAR ----
-FROM eclipse-temurin:25-jre@sha256:a640968ae55027b322cedd5f8228b01a84baff0b9e9360e47601c6a111ba1699
+FROM eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
 RUN groupadd --system toca && useradd --system --gid toca --home-dir /app --no-create-home toca \
     && mkdir -p /app/uploads && chown toca:toca /app/uploads
 WORKDIR /app
